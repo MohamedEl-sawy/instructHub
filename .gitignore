@@ -1,0 +1,22 @@
+# ⚠️ SECURITY — never commit these!
+config.js
+.env
+.env.local
+.env.production
+
+# Firebase service account keys
+serviceAccountKey.json
+firebase-adminsdk*.json
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp

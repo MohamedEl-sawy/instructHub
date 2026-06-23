@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses — InstructorHub</title>
+    <link rel="stylesheet" href="courses.css" />
+</head>
+
+<body>
+
+    <div class="shell">
+
+        <!-- ══════════════════════════════════════════
+       SIDEBAR
+    ══════════════════════════════════════════ -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <span class="logo-icon">🎓</span>
+                <span class="logo-text">InstructorHub</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-group-label">Workspace</div>
+
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">⚡</span>Dashboard
+                </a>
+                <a href="courses.html" class="nav-item active">
+                    <span class="nav-icon">📚</span>Courses
+                </a>
+                <a href="sessions.html" class="nav-item">
+                    <span class="nav-icon">📅</span>Sessions
+                </a>
+                <a href="calendar.html" class="nav-item">
+                    <span class="nav-icon">🗓️</span>Calendar
+                </a>
+                <a href="resources.html" class="nav-item">
+                    <span class="nav-icon">📁</span>Resources
+                </a>
+
+                <div class="nav-group-label" style="margin-top:10px">Business</div>
+
+                <a href="companies.html" class="nav-item">
+                    <span class="nav-icon">🏢</span>Companies
+                </a>
+                <a href="income.html" class="nav-item">
+                    <span class="nav-icon">💰</span>Income
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <span class="nav-icon">✅</span>Tasks
+                    <span class="nav-badge" id="sidebarTaskBadge">3</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <span class="nav-icon">📊</span>Reports
+                </a>
+
+                <div class="nav-group-label" style="margin-top:10px">System</div>
+
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-row">
+                    <div class="user-avatar" id="sidebarAvatar">M</div>
+                    <div>
+                        <div class="user-name" id="sidebarName">Mohamed</div>
+                        <div class="user-role">Instructor</div>
+                    </div>
+                </div>
+                <button class="logout-btn"
+                    onclick="Toast.show('Signed out','info');setTimeout(()=>window.location='login.html',1000)">
+                    ⏻ &nbsp;Sign out
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- Mobile overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- ══════════════════════════════════════════
+       TOPBAR
+    ══════════════════════════════════════════ -->
+        <header class="topbar" id="topbar">
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+            <div class="topbar-title">Courses</div>
+
+            <div class="topbar-search">
+                <span class="search-ico">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search courses, companies…" />
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="topbar-date" id="topbarDate"></span>
+
+                <button class="btn btn-secondary btn-sm" id="generateSessionsBtn">
+                    ⚡ Generate Sessions
+                </button>
+
+                <button class="btn btn-primary btn-sm" onclick="openAddCourseModal()">
+                    ＋ New Course
+                </button>
+
+                <!-- Notifications -->
+                <div class="notif-wrap">
+                    <button class="icon-btn" id="notifBtn" title="Notifications">
+                        🔔
+                        <span class="notif-dot"></span>
+                    </button>
+                    <div class="notif-panel" id="notifPanel">
+                        <div class="notif-hd">
+                            <span class="notif-hd-title">Notifications</span>
+                            <span class="notif-hd-action">Mark all read</span>
+                        </div>
+                        <div class="notif-item">
+                            <div class="notif-row">
+                                <div class="notif-bullet"></div>
+                                <div>
+                                    <div class="notif-name">Session #12 tomorrow</div>
+                                    <div class="notif-desc">Front_End_Black_House · 5:00 PM</div>
+                                    <div class="notif-time">2 hours ago</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notif-item">
+                            <div class="notif-row">
+                                <div class="notif-bullet" style="background:var(--warning)"></div>
+                                <div>
+                                    <div class="notif-name">Invoice pending</div>
+                                    <div class="notif-desc">Black House — 700 EGP overdue</div>
+                                    <div class="notif-time">1 day ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User dropdown -->
+                <div class="user-drop-wrap">
+                    <div class="topbar-user" id="userTrigger">
+                        <div class="user-avatar" style="width:26px;height:26px;font-size:11px">M</div>
+                        <span class="topbar-user-name">Mohamed</span>
+                        <span class="topbar-user-caret">▾</span>
+                    </div>
+                    <div class="user-drop" id="userDrop">
+                        <div class="udrop-hd">
+                            <div class="udrop-name">Mohamed</div>
+                            <div class="udrop-email">instructor@example.com</div>
+                        </div>
+                        <div class="udrop-body">
+                            <a href="settings.html" class="udrop-item">⚙️ &nbsp;Settings</a>
+                            <a href="reports.html" class="udrop-item">📊 &nbsp;Reports</a>
+                            <div class="udrop-sep"></div>
+                            <div class="udrop-item danger" onclick="Toast.show('Signed out','info')">⏻ &nbsp;Sign out
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ══════════════════════════════════════════
+       MAIN CONTENT
+    ══════════════════════════════════════════ -->
+        <main class="main" id="main">
+
+            <!-- ── KPI CARDS ─── -->
+            <div class="kpi-grid fade-up">
+
+                <div class="kpi kpi-blue d1">
+                    <div class="kpi-top">
+                        <div class="kpi-icon bg-blue">📚</div>
+                        <span class="kpi-trend up" id="kpi-active-trend">Active</span>
+                    </div>
+                    <div class="kpi-val" id="kpi-active">—</div>
+                    <div class="kpi-lbl">Active Courses</div>
+                </div>
+
+                <div class="kpi kpi-purple d2">
+                    <div class="kpi-top">
+                        <div class="kpi-icon bg-purple">✅</div>
+                        <span class="kpi-trend flat">Finished</span>
+                    </div>
+                    <div class="kpi-val" id="kpi-completed">—</div>
+                    <div class="kpi-lbl">Completed</div>
+                </div>
+
+                <div class="kpi kpi-teal d3">
+                    <div class="kpi-top">
+                        <div class="kpi-icon bg-teal">📋</div>
+                        <span class="kpi-trend flat">All time</span>
+                    </div>
+                    <div class="kpi-val" id="kpi-total">—</div>
+                    <div class="kpi-lbl">Total Courses</div>
+                </div>
+
+                <div class="kpi kpi-green d4">
+                    <div class="kpi-top">
+                        <div class="kpi-icon bg-green">💰</div>
+                        <span class="kpi-trend up">↑ Expected</span>
+                    </div>
+                    <div class="kpi-val" id="kpi-income">—</div>
+                    <div class="kpi-lbl">Expected Income</div>
+                </div>
+
+            </div>
+
+            <!-- ── TOOLBAR ─── -->
+            <div class="toolbar-card fade-up">
+                <div class="toolbar-left">
+                    <div class="toolbar-search">
+                        <span class="search-ico">🔍</span>
+                        <input type="text" id="filterSearch" placeholder="Filter courses…" />
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <select id="filterStatus" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="paused">Paused</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <select id="filterMode" class="filter-select">
+                        <option value="">All Modes</option>
+                        <option value="online">Online</option>
+                        <option value="offline">Offline</option>
+                    </select>
+                    <div class="view-toggle">
+                        <button class="view-btn active" id="viewGrid" title="Grid view">⊞</button>
+                        <button class="view-btn" id="viewList" title="List view">☰</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── COURSES GRID ─── -->
+            <div class="courses-grid fade-up" id="coursesGrid">
+                <!-- Skeletons while loading -->
+                <div class="skeleton" style="height:220px;border-radius:18px"></div>
+                <div class="skeleton" style="height:220px;border-radius:18px"></div>
+                <div class="skeleton" style="height:220px;border-radius:18px"></div>
+            </div>
+
+            <!-- Empty state -->
+            <div class="empty-state" id="emptyState" style="display:none">
+                <div class="empty-ico">📚</div>
+                <div class="empty-title">No courses found</div>
+                <div class="empty-sub">Try adjusting your filters or add a new course</div>
+                <button class="btn btn-primary" onclick="openAddCourseModal()">＋ Add First Course</button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     MODAL: ADD / EDIT COURSE
+  ══════════════════════════════════════════ -->
+    <div class="modal-bg" id="courseModal">
+        <div class="modal modal-lg">
+            <div class="modal-hd">
+                <span class="modal-title" id="courseModalTitle">📚 New Course</span>
+                <button class="modal-close-btn" onclick="Modal.close('courseModal')">✕</button>
+            </div>
+            <div class="modal-bd">
+                <form id="courseForm" onsubmit="event.preventDefault()">
+                    <input type="hidden" name="id" id="course-id" />
+
+                    <div class="fg-row">
+                        <div class="fg">
+                            <label>Course Name <span style="color:var(--danger)">*</span></label>
+                            <input type="text" name="name" id="course-name" placeholder="e.g. Front_End_Black_House"
+                                required />
+                        </div>
+                        <div class="fg">
+                            <label>Company</label>
+                            <select name="companyId" id="course-company">
+                                <option value="">Select company…</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="fg-row">
+                        <div class="fg">
+                            <label>Start Date</label>
+                            <input type="date" name="startDate" id="course-start" />
+                        </div>
+                        <div class="fg">
+                            <label>End Date</label>
+                            <input type="date" name="endDate" id="course-end" />
+                        </div>
+                    </div>
+
+                    <div class="fg-row">
+                        <div class="fg">
+                            <label>Status</label>
+                            <select name="status" id="course-status">
+                                <option value="active">Active</option>
+                                <option value="paused">Paused</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="fg">
+                            <label>Mode</label>
+                            <select name="mode" id="course-mode">
+                                <option value="offline">Offline</option>
+                                <option value="online">Online</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="fg-row">
+                        <div class="fg">
+                            <label>Payment Model</label>
+                            <select name="paymentModel" id="course-payModel" onchange="togglePayFields()">
+                                <option value="studentBased">Student Based</option>
+                                <option value="hourly">Hourly</option>
+                                <option value="fixed">Fixed</option>
+                            </select>
+                        </div>
+                        <div class="fg">
+                            <label>Color</label>
+                            <input type="color" name="color" id="course-color" value="#2563EB"
+                                style="height:42px;padding:4px 8px;" />
+                        </div>
+                    </div>
+
+                    <!-- Student Based -->
+                    <div class="fg-row pay-fields" id="fields-studentBased">
+                        <div class="fg">
+                            <label>Students</label>
+                            <input type="number" name="students" id="course-students" placeholder="6" min="0" />
+                        </div>
+                        <div class="fg">
+                            <label>EGP / Student</label>
+                            <input type="number" name="earningsPerStudent" id="course-eps" placeholder="350" min="0" />
+                        </div>
+                    </div>
+
+                    <!-- Hourly -->
+                    <div class="fg-row pay-fields" id="fields-hourly" style="display:none">
+                        <div class="fg">
+                            <label>Hourly Rate (EGP)</label>
+                            <input type="number" name="hourlyRate" id="course-rate" placeholder="150" min="0" />
+                        </div>
+                        <div class="fg">
+                            <label>Total Hours</label>
+                            <input type="number" name="totalHours" id="course-hours" placeholder="20" min="0" />
+                        </div>
+                    </div>
+
+                    <!-- Fixed -->
+                    <div class="fg pay-fields" id="fields-fixed" style="display:none">
+                        <label>Fixed Amount (EGP)</label>
+                        <input type="number" name="fixedAmount" id="course-fixed" placeholder="1500" min="0" />
+                    </div>
+
+                    <div class="fg-row">
+                        <div class="fg">
+                            <label>Total Sessions</label>
+                            <input type="number" name="sessionCount" id="course-sessions" placeholder="24" min="0" />
+                        </div>
+                        <div class="fg">
+                            <label>Completed Sessions</label>
+                            <input type="number" name="completedSessions" id="course-done" placeholder="0" min="0" />
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-ft">
+                <button class="btn btn-secondary" onclick="Modal.close('courseModal')">Cancel</button>
+                <button class="btn btn-primary" id="saveCourseBtn" onclick="saveCourse()">Save Course</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     MODAL: VIEW COURSE
+  ══════════════════════════════════════════ -->
+    <div class="modal-bg" id="viewCourseModal">
+        <div class="modal modal-lg">
+            <div class="modal-hd">
+                <span class="modal-title" id="viewCourseTitle">Course Details</span>
+                <button class="modal-close-btn" onclick="Modal.close('viewCourseModal')">✕</button>
+            </div>
+            <div class="modal-bd" id="viewCourseBody">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-ft">
+                <button class="btn btn-secondary" onclick="Modal.close('viewCourseModal')">Close</button>
+                <button class="btn btn-primary" id="editFromViewBtn">✏️ Edit Course</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     TOAST
+  ══════════════════════════════════════════ -->
+    <div class="toast-stack" id="toastStack"></div>
+
+    <script src="courses.js"></script>
+
+</body>
+
+</html>
