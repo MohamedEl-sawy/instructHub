@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard — InstructorHub</title>
-  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
@@ -27,41 +27,41 @@
       <nav class="sidebar-nav">
         <div class="nav-group-label">Workspace</div>
 
-        <a href="dashboard.html" class="nav-item active">
+        <a href="./html/dashboard.html" class="nav-item active">
           <span class="nav-icon">⚡</span>Dashboard
         </a>
-        <a href="courses.html" class="nav-item">
+        <a href="./html/courses.html" class="nav-item">
           <span class="nav-icon">📚</span>Courses
         </a>
-        <a href="sessions.html" class="nav-item">
+        <a href="./html/sessions.html" class="nav-item">
           <span class="nav-icon">📅</span>Sessions
         </a>
-        <a href="calendar.html" class="nav-item">
+        <a href="./html/calendar.html" class="nav-item">
           <span class="nav-icon">🗓️</span>Calendar
         </a>
-        <a href="resources.html" class="nav-item">
+        <a href="./ht,l/resources.html" class="nav-item">
           <span class="nav-icon">📁</span>Resources
         </a>
 
         <div class="nav-group-label" style="margin-top:10px">Business</div>
 
-        <a href="companies.html" class="nav-item">
+        <a href="./htmlcompanies.html" class="nav-item">
           <span class="nav-icon">🏢</span>Companies
         </a>
-        <a href="income.html" class="nav-item">
+        <a href="./html/income.html" class="nav-item">
           <span class="nav-icon">💰</span>Income
         </a>
-        <a href="tasks.html" class="nav-item">
+        <a href="./html/tasks.html" class="nav-item">
           <span class="nav-icon">✅</span>Tasks
           <span class="nav-badge" id="sidebarTaskBadge">3</span>
         </a>
-        <a href="reports.html" class="nav-item">
+        <a href="./html/reports.html" class="nav-item">
           <span class="nav-icon">📊</span>Reports
         </a>
 
         <div class="nav-group-label" style="margin-top:10px">System</div>
 
-        <a href="settings.html" class="nav-item">
+        <a href="./html/settings.html" class="nav-item">
           <span class="nav-icon">⚙️</span>Settings
         </a>
       </nav>
@@ -165,8 +165,8 @@
               <div class="udrop-email">instructor@example.com</div>
             </div>
             <div class="udrop-body">
-              <a href="settings.html" class="udrop-item">⚙️ &nbsp;Settings</a>
-              <a href="reports.html" class="udrop-item">📊 &nbsp;Reports</a>
+              <a href="./html/" class="udrop-item">⚙️ &nbsp;Settings</a>
+              <a href="./html/" class="udrop-item">📊 &nbsp;Reports</a>
               <div class="udrop-sep"></div>
               <div class="udrop-item danger" onclick="Toast.show('Signed out','info')">⏻ &nbsp;Sign out</div>
             </div>
@@ -191,7 +191,7 @@
           </div>
         </div>
         <div class="banner-actions">
-          <a href="sessions.html" class="btn-glass">📅 View Schedule</a>
+          <a href="./html/sessions.html" class="btn-glass">📅 View Schedule</a>
           <button class="btn-solid-white" onclick="populateIncomeModal();Modal.open('addIncomeModal')">💰 Log
             Income</button>
         </div>
@@ -258,10 +258,10 @@
 
       <!-- ── QUICK ACTIONS ─── -->
       <div class="quick-row fade-up">
-        <a href="courses.html" class="quick-btn">
+        <a href="./html/courses.html" class="quick-btn">
           <span class="qa-ico">📚</span><span class="qa-lbl">Add Course</span>
         </a>
-        <a href="sessions.html" class="quick-btn">
+        <a href="./html/sessions.html" class="quick-btn">
           <span class="qa-ico">📅</span><span class="qa-lbl">Add Session</span>
         </a>
         <button class="quick-btn" onclick="populateIncomeModal();Modal.open('addIncomeModal')">
@@ -279,7 +279,7 @@
         <div class="card">
           <div class="card-hd">
             <span class="card-title">Income Overview</span>
-            <a href="income.html" class="card-link">View all →</a>
+            <a href="./html/" class="card-link">View all →</a>
           </div>
           <div class="card-body">
             <div class="chart-wrap" style="height:220px">
@@ -296,7 +296,7 @@
         <div class="card">
           <div class="card-hd">
             <span class="card-title">Upcoming Sessions</span>
-            <a href="sessions.html" class="card-link">View all →</a>
+            <a href="./html/sessions.html" class="card-link">View all →</a>
           </div>
           <div class="session-list" id="upcomingList">
             <!-- Rendered by JS -->
@@ -305,7 +305,7 @@
             <div class="skeleton" style="height:44px;margin:10px 0"></div>
           </div>
           <div style="padding:12px 20px">
-            <a href="sessions.html" class="btn btn-secondary btn-full btn-sm">Full Schedule →</a>
+            <a href="./html/sessions.html" class="btn btn-secondary btn-full btn-sm">Full Schedule →</a>
           </div>
         </div>
 
@@ -318,7 +318,7 @@
         <div class="card">
           <div class="card-hd">
             <span class="card-title">Course Progress</span>
-            <a href="courses.html" class="card-link">View all →</a>
+            <a href="./html/courses.html" class="card-link">View all →</a>
           </div>
           <div class="progress-list" id="progressList">
             <div class="skeleton" style="height:48px"></div>
@@ -330,7 +330,7 @@
         <div class="card">
           <div class="card-hd">
             <span class="card-title">Pending Tasks</span>
-            <a href="tasks.html" class="card-link">View all →</a>
+            <a href="./html/" class="card-link">View all →</a>
           </div>
           <div class="task-list" id="taskList">
             <div class="skeleton" style="height:36px"></div>
@@ -364,7 +364,7 @@
         <div class="card">
           <div class="card-hd">
             <span class="card-title">Sessions Breakdown</span>
-            <a href="sessions.html" class="card-link">View sessions →</a>
+            <a href="./html/sessions.html" class="card-link">View sessions →</a>
           </div>
           <div class="card-body">
             <div class="chart-wrap" style="height:240px">
@@ -377,7 +377,7 @@
         <div class="card">
           <div class="card-hd">
             <span class="card-title">Pending Payments</span>
-            <a href="income.html" class="card-link">View income →</a>
+            <a href="./html/" class="card-link">View income →</a>
           </div>
           <div class="payments-list" id="pendingPayments">
             <div class="skeleton" style="height:44px;margin:10px 0"></div>
@@ -528,11 +528,11 @@
     // Silence Firebase if config.js is absent
     window.firebaseConfig = window.firebaseConfig || null;
   </script>
-  <script src="../config.js" onerror="console.log('No config.js — running in demo mode')"></script>
-  <script src="../js/firebase.js" onerror="console.log('No firebase.js — localStorage only')"></script>
+  <script src="./js/" onerror="console.log('No config.js — running in demo mode')"></script>
+  <script src="./js/" onerror="console.log('No firebase.js — localStorage only')"></script>
 
   <!-- Dashboard JS -->
-  <script src="dashboard.js"></script>
+  <script src="./js/dashboard.js"></script>
 
   <!-- Banner session/task counts updater -->
   <script>
