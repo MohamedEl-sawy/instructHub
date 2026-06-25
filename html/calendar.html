@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendar — InstructorHub</title>
+    <link rel="icon" type="image/png" href="../assets/ChatGPT Image Jun 23, 2026, 10_04_16 AM.png">
+    <link rel="stylesheet" href="../css/calendar.css" />
+</head>
+
+<body>
+    <div class="shell">
+
+        <!-- ══ SIDEBAR ══════════════════════════════════════════ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-icon">🎓</span>
+                <span class="logo-text">InstructorHub</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-group-label">Workspace</div>
+                <a href="dashboard.html" class="nav-item"><span class="nav-icon">⚡</span>Dashboard</a>
+                <a href="courses.html" class="nav-item"><span class="nav-icon">📚</span>Courses</a>
+                <a href="sessions.html" class="nav-item"><span class="nav-icon">📅</span>Sessions</a>
+                <a href="calendar.html" class="nav-item active"><span class="nav-icon">🗓️</span>Calendar</a>
+                <a href="resources.html" class="nav-item"><span class="nav-icon">📁</span>Resources</a>
+                <div class="nav-group-label" style="margin-top:10px">Business</div>
+                <a href="companies.html" class="nav-item"><span class="nav-icon">🏢</span>Companies</a>
+                <a href="income.html" class="nav-item"><span class="nav-icon">💰</span>Income</a>
+                <a href="tasks.html" class="nav-item"><span class="nav-icon">✅</span>Tasks<span
+                        class="nav-badge">3</span></a>
+                <a href="reports.html" class="nav-item"><span class="nav-icon">📊</span>Reports</a>
+                <div class="nav-group-label" style="margin-top:10px">System</div>
+                <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span>Settings</a>
+            </nav>
+            <div class="sidebar-user">
+                <div class="user-row">
+                    <div class="user-avatar">M</div>
+                    <div>
+                        <div class="user-name">Mohamed</div>
+                        <div class="user-role">Instructor</div>
+                    </div>
+                </div>
+                <button class="logout-btn">⏻ &nbsp;Sign out</button>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- ══ TOPBAR ════════════════════════════════════════════ -->
+        <header class="topbar" id="topbar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div class="topbar-title">Calendar</div>
+
+            <div class="topbar-right">
+                <span class="topbar-date" id="topbarDate"></span>
+
+                <button class="btn btn-secondary btn-sm" onclick="goToday()">Today</button>
+                <button class="btn btn-primary btn-sm" onclick="openWhatsAppModal()">
+                    <span>📲</span> WhatsApp Alerts
+                </button>
+
+                <!-- Notifications -->
+                <div class="notif-wrap">
+                    <button class="icon-btn" id="notifBtn" title="Notifications">
+                        🔔<span class="notif-dot"></span>
+                    </button>
+                    <div class="notif-panel" id="notifPanel">
+                        <div class="notif-hd">
+                            <span class="notif-hd-title">Notifications</span>
+                            <span class="notif-hd-action">Mark all read</span>
+                        </div>
+                        <div class="notif-item">
+                            <div class="notif-row">
+                                <div class="notif-bullet"></div>
+                                <div>
+                                    <div class="notif-name">Session #12 tomorrow</div>
+                                    <div class="notif-desc">Front_End_Black_House · 5:00 PM</div>
+                                    <div class="notif-time">2 hours ago</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notif-item">
+                            <div class="notif-row">
+                                <div class="notif-bullet" style="background:var(--warning)"></div>
+                                <div>
+                                    <div class="notif-name">Session #11 missed</div>
+                                    <div class="notif-desc">Mark it in your records</div>
+                                    <div class="notif-time">1 day ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User dropdown -->
+                <div class="user-drop-wrap">
+                    <div class="topbar-user" id="userTrigger">
+                        <div class="user-avatar" style="width:26px;height:26px;font-size:11px">M</div>
+                        <span class="topbar-user-name">Mohamed</span>
+                        <span class="topbar-user-caret">▾</span>
+                    </div>
+                    <div class="user-drop" id="userDrop">
+                        <div class="udrop-hd">
+                            <div class="udrop-name">Mohamed</div>
+                            <div class="udrop-email">instructor@example.com</div>
+                        </div>
+                        <div class="udrop-body">
+                            <a href="settings.html" class="udrop-item">⚙️ &nbsp;Settings</a>
+                            <a href="reports.html" class="udrop-item">📊 &nbsp;Reports</a>
+                            <div class="udrop-sep"></div>
+                            <div class="udrop-item danger">⏻ &nbsp;Sign out</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ══ MAIN ══════════════════════════════════════════════ -->
+        <main class="main" id="main">
+
+            <!-- CALENDAR HEADER -->
+            <div class="cal-header fade-up">
+                <div class="cal-nav">
+                    <button class="cal-nav-btn" id="prevBtn" onclick="navigate(-1)">‹</button>
+                    <div class="cal-month-wrap">
+                        <h2 class="cal-month-label" id="calMonthLabel">—</h2>
+                        <div class="cal-month-sub" id="calMonthSub">—</div>
+                    </div>
+                    <button class="cal-nav-btn" id="nextBtn" onclick="navigate(1)">›</button>
+                </div>
+
+                <div class="cal-controls">
+                    <!-- Course filter -->
+                    <select id="calFilterCourse" class="filter-select" onchange="renderCalendar()">
+                        <option value="">All Courses</option>
+                    </select>
+
+                    <!-- View switch -->
+                    <div class="view-toggle">
+                        <button class="view-btn active" id="viewMonth" onclick="setCalView('month')"
+                            title="Month view">📅</button>
+                        <button class="view-btn" id="viewWeek" onclick="setCalView('week')"
+                            title="Week view">📋</button>
+                        <button class="view-btn" id="viewAgenda" onclick="setCalView('agenda')"
+                            title="Agenda view">☰</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── MONTH VIEW ────────────────────────────────────── -->
+            <div id="monthView" class="fade-up">
+                <div class="cal-grid-wrap">
+                    <div class="cal-day-headers">
+                        <div class="cal-day-hd">Sun</div>
+                        <div class="cal-day-hd">Mon</div>
+                        <div class="cal-day-hd">Tue</div>
+                        <div class="cal-day-hd">Wed</div>
+                        <div class="cal-day-hd">Thu</div>
+                        <div class="cal-day-hd">Fri</div>
+                        <div class="cal-day-hd">Sat</div>
+                    </div>
+                    <div class="cal-grid" id="calGrid"></div>
+                </div>
+            </div>
+
+            <!-- ── WEEK VIEW ─────────────────────────────────────── -->
+            <div id="weekView" style="display:none" class="fade-up">
+                <div class="week-grid" id="weekGrid"></div>
+            </div>
+
+            <!-- ── AGENDA VIEW ───────────────────────────────────── -->
+            <div id="agendaView" style="display:none" class="fade-up">
+                <div class="agenda-list" id="agendaList"></div>
+            </div>
+
+            <!-- ── UPCOMING SIDEBAR STRIP ───────────────────────── -->
+            <div class="upcoming-strip fade-up" id="upcomingStrip">
+                <div class="strip-title">⏰ Upcoming Sessions</div>
+                <div class="strip-list" id="stripList"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ══ SESSION DETAIL SIDE PANEL ═══════════════════════════ -->
+    <div class="detail-panel" id="detailPanel">
+        <div class="dp-hd">
+            <div id="dpHeader" class="dp-title">Session Details</div>
+            <button class="modal-close-btn" onclick="closeDetailPanel()">✕</button>
+        </div>
+        <div class="dp-body" id="dpBody"></div>
+        <div class="dp-ft" id="dpFooter"></div>
+    </div>
+
+    <!-- ══ WHATSAPP ALERTS MODAL ════════════════════════════════ -->
+    <div class="modal-bg" id="whatsappModal">
+        <div class="modal modal-lg">
+            <div class="modal-hd">
+                <span class="modal-title">📲 WhatsApp Session Alerts</span>
+                <button class="modal-close-btn" onclick="Modal.close('whatsappModal')">✕</button>
+            </div>
+            <div class="modal-bd">
+
+                <!-- Phone number -->
+                <div class="wa-section">
+                    <div class="wa-section-title">📱 Your WhatsApp Number</div>
+                    <div class="wa-section-desc">Enter your number with country code. Alerts will open a pre-filled
+                        WhatsApp message you can send to yourself or a group.</div>
+                    <div class="fg-row">
+                        <div class="fg">
+                            <label>Country Code</label>
+                            <select id="waCountryCode">
+                                <option value="+20">🇪🇬 Egypt (+20)</option>
+                                <option value="+966">🇸🇦 Saudi Arabia (+966)</option>
+                                <option value="+971">🇦🇪 UAE (+971)</option>
+                                <option value="+962">🇯🇴 Jordan (+962)</option>
+                                <option value="+965">🇰🇼 Kuwait (+965)</option>
+                                <option value="+974">🇶🇦 Qatar (+974)</option>
+                                <option value="+1">🇺🇸 USA (+1)</option>
+                                <option value="+44">🇬🇧 UK (+44)</option>
+                            </select>
+                        </div>
+                        <div class="fg">
+                            <label>Phone Number</label>
+                            <input type="tel" id="waPhone" placeholder="e.g. 01012345678" />
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="saveWaSettings()">💾 Save Number</button>
+                </div>
+
+                <div class="wa-divider"></div>
+
+                <!-- Course alerts config -->
+                <div class="wa-section">
+                    <div class="wa-section-title">📚 Course Alert Settings</div>
+                    <div class="wa-section-desc">For each course, set a WhatsApp group link and toggle alerts on/off.
+                    </div>
+                    <div id="waCourseList" class="wa-course-list"></div>
+                </div>
+
+                <div class="wa-divider"></div>
+
+                <!-- Reminder timing -->
+                <div class="wa-section">
+                    <div class="wa-section-title">⏱ Reminder Timing</div>
+                    <div class="fg-row">
+                        <div class="fg">
+                            <label>Send reminder</label>
+                            <select id="waReminderBefore">
+                                <option value="30">30 minutes before</option>
+                                <option value="60" selected>1 hour before</option>
+                                <option value="120">2 hours before</option>
+                                <option value="1440">1 day before</option>
+                            </select>
+                        </div>
+                        <div class="fg">
+                            <label>Message Language</label>
+                            <select id="waLang">
+                                <option value="ar">العربية</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wa-divider"></div>
+
+                <!-- Upcoming alerts list -->
+                <div class="wa-section">
+                    <div class="wa-section-title">📋 Upcoming Session Alerts</div>
+                    <div class="wa-section-desc">Next 7 days. Click "Send Now" to open WhatsApp with a pre-filled
+                        reminder.</div>
+                    <div id="waAlertsList" class="wa-alerts-list"></div>
+                </div>
+
+            </div>
+            <div class="modal-ft">
+                <button class="btn btn-secondary" onclick="Modal.close('whatsappModal')">Close</button>
+                <button class="btn btn-primary" onclick="sendAllUpcoming()">📲 Send All Upcoming Alerts</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ TOAST ════════════════════════════════════════════════ -->
+    <div class="toast-stack" id="toastStack"></div>
+
+    <script src="../js/calendar.js"></script>
+</body>
+
+</html>
